@@ -1,0 +1,212 @@
+.tableSection {
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0.95), rgba(241, 245, 249, 0.93));
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.14);
+}
+
+.tableHeader {
+  padding: 1rem 1.2rem;
+  background: linear-gradient(135deg, #0f172a, #1e293b 58%, #065f46);
+  color: #f8fafc;
+}
+
+.tableTitle {
+  margin: 0;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 700;
+}
+
+.tableDescription {
+  margin-top: 0.35rem;
+  color: rgba(226, 232, 240, 0.95);
+  font-size: 0.92rem;
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 980px;
+  border-collapse: collapse;
+}
+
+.statusMessage {
+  padding: 1rem 1.1rem;
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.errorMessage {
+  color: #b91c1c;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.95rem 1.1rem 1.1rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(248, 250, 252, 0.9);
+}
+
+.paginationInfo {
+  margin: 0;
+  color: #334155;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.paginationControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pageIndicator {
+  display: inline-block;
+  min-width: 124px;
+  text-align: center;
+  color: #334155;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.pageButton {
+  border: 1px solid rgba(15, 23, 42, 0.2);
+  border-radius: 10px;
+  padding: 0.4rem 0.72rem;
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.pageButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #ecfeff;
+  border-color: rgba(5, 150, 105, 0.35);
+}
+
+.pageButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.table thead th {
+  position: relative;
+  text-align: left;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.83rem;
+  letter-spacing: 0.02em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #0f172a;
+  background: rgba(226, 232, 240, 0.75);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.18);
+}
+
+.sortButton {
+  width: calc(100% - 8px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.25rem 0.3rem 0.25rem 0.2rem;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.sortButton:hover {
+  color: #065f46;
+}
+
+.sortButton:focus-visible {
+  outline: 2px solid rgba(5, 150, 105, 0.4);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.sortIcon {
+  min-width: 1em;
+  font-size: 0.9em;
+  line-height: 1;
+}
+
+.resizeHandle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 10px;
+  height: 100%;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.resizeHandle::after {
+  content: '';
+  position: absolute;
+  top: 20%;
+  right: 4px;
+  width: 2px;
+  height: 60%;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.22);
+}
+
+.resizeHandle:hover::after {
+  background: rgba(5, 150, 105, 0.55);
+}
+
+.table tbody td {
+  padding: 0.85rem 1rem;
+  font-size: 0.95rem;
+  color: #1e293b;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.tableRow {
+  cursor: pointer;
+  outline: none;
+}
+
+.tableRow:nth-child(even) {
+  background: rgba(226, 232, 240, 0.42);
+}
+
+.tableRow:hover {
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.tableRow:focus-visible {
+  background: rgba(16, 185, 129, 0.2);
+  box-shadow: inset 0 0 0 2px rgba(5, 150, 105, 0.45);
+}
+
+@media (max-width: 768px) {
+  .tableHeader {
+    padding: 0.95rem 1rem;
+  }
+
+  .table thead th,
+  .table tbody td {
+    padding: 0.72rem 0.8rem;
+  }
+
+  .pagination {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
